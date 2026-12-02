@@ -1,5 +1,15 @@
 # Release Notes
 
+Version v0.5.3 — December 2, 2026
+
+## Signed Windows installer
+
+- The Windows installer is now code signed, so SmartScreen should stop warning you when you install or update AxiPulse.
+
+## QoL Improvements
+
+- Boon and condition icons are redrawn from the new class icon set, so they look consistent everywhere they appear: the movement tiles, the timeline boon lane, the boon state panel and the damage and defense skill rows.
+
 Version v0.5.2 — November 2, 2026
 
 ## Squad counts
