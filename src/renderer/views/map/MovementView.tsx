@@ -10,6 +10,7 @@ import { getProfessionIconPath } from '../../classIconUtils';
 import { getProfessionColor } from '../../../shared/professionUtils';
 import { healthBand, STATUS_COLORS } from '../timeline/healthBands';
 import Tooltip from '../../components/Tooltip';
+import { getBuffIcon } from '../../buffIcons';
 
 // Landmarks are chrome, not domain data: the accent drives them. The type is
 // carried by TYPE_SCALES below (a keep is 1.7x a camp) rather than by hue,
@@ -509,7 +510,7 @@ export function MovementView() {
                                                 return (
                                                     <div key={boonId} className="relative flex items-center justify-center" style={{ width: 18, height: 18 }} title={boon?.name ?? String(boonId)}>
                                                         {boon?.icon ? (
-                                                            <img src={boon.icon} alt="" className="w-full h-full" />
+                                                            <img src={getBuffIcon(boonId, boon.icon)} alt="" className="w-full h-full object-contain" />
                                                         ) : (
                                                             // One elevation step above the (well-toned) card, so it
                                                             // reads as a tile sitting on the card.

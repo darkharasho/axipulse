@@ -1,4 +1,5 @@
 import type { BuffStateEntry } from '../../../shared/types';
+import { getBuffIcon } from '../../buffIcons';
 
 interface TimelineBoonLaneProps {
     label: string;
@@ -138,9 +139,9 @@ export function TimelineBoonLane({ label, color, buffs, durationMs }: TimelineBo
                                     >
                                         {i === 0 && entry.icon && seg.widthPct > 3 && (
                                             <img
-                                                src={entry.icon}
+                                                src={getBuffIcon(id, entry.icon)}
                                                 alt={entry.name}
-                                                style={{ left: 1, top: 0, height: rowHeight, width: rowHeight, position: 'absolute' }}
+                                                style={{ left: 1, top: 0, height: rowHeight, width: rowHeight, position: 'absolute', objectFit: 'contain' }}
                                             />
                                         )}
                                     </div>
