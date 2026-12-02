@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import type { PlayerFightData } from '../../../shared/types';
 import { StatCard } from '../StatCard';
+import { getBuffIcon } from '../../buffIcons';
 
 export function DefenseSubview({ data }: { data: PlayerFightData }) {
     const { defense } = data;
@@ -76,9 +77,9 @@ export function DefenseSubview({ data }: { data: PlayerFightData }) {
                                     >
                                         {skill.icon ? (
                                             <img
-                                                src={skill.icon}
+                                                src={getBuffIcon(skill.id, skill.icon)}
                                                 alt=""
-                                                className="w-7 h-7 shrink-0"
+                                                className="w-7 h-7 shrink-0 object-contain"
                                                 style={{ border: 'var(--axi-border-hairline) solid var(--axi-ink-line)' }}
                                             />
                                         ) : (
