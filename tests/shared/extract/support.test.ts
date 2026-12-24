@@ -197,19 +197,33 @@ describe('extractSupport', () => {
         const ei = loadEiFixture();
         const native = loadNativeFixture();
 
+        // axilog 1.28.0 credits minions' (pets, spirits) strips and cleanses
+        // to their owner, as EI 3.32+ does; this EI fixture is older. Only
+        // Rangers differ, always upward, and exactly these nine.
+        const minionCredited: string[] = [];
         for (const e of native.entities.filter(x => x.role === 'squad')) {
             const eiPlayer = ei.players.find(p => p.account === e.account);
             expect(eiPlayer, `no EI player for ${e.account}`).toBeDefined();
             const actual = extractSupport(native, e.id);
             const s = eiPlayer!.support[0];
 
-            expect(actual.boonStrips).toBe(s.boonStrips);
-            expect(actual.cleanses).toBe(s.condiCleanse);
-            expect(actual.cleanseSelf).toBe(s.condiCleanseSelf);
+            if (actual.boonStrips !== s.boonStrips
+                || actual.cleanses !== s.condiCleanse
+                || actual.cleanseSelf !== s.condiCleanseSelf) {
+                minionCredited.push(accountOf(e));
+                expect(e.profession, accountOf(e)).toBe('Ranger');
+                expect(actual.boonStrips).toBeGreaterThanOrEqual(s.boonStrips);
+                expect(actual.cleanses).toBeGreaterThanOrEqual(s.condiCleanse);
+                expect(actual.cleanseSelf).toBeGreaterThanOrEqual(s.condiCleanseSelf);
+            }
             expect(actual.healingOutput).toBeGreaterThanOrEqual(0);
             expect(actual.barrierOutput).toBeGreaterThanOrEqual(0);
             expect(Number.isFinite(actual.stabilityGeneration)).toBe(true);
         }
+        expect(minionCredited.sort()).toEqual([
+            'Anon158.6846', 'Anon162.6994', 'Anon164.7068', 'Anon165.7105', 'Anon166.7142',
+            'Anon169.7253', 'Anon184.7808', 'Anon188.7956', 'Anon194.8178',
+        ]);
     });
 
     // Fix round 1, finding 4: `stabilityGeneration` previously had no real

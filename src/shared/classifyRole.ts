@@ -131,7 +131,7 @@ export function classifyFromMetrics(rows: number[][]): RoleClassification[] {
     // pile of AFKs, a short log -- and all of them are legitimate. Measured,
     // and NOT reached by a one-member squad: a single row scores 0.4 against
     // a 0.5 threshold, so both spans are 0.1 there. Unreachable on the
-    // fixture, whose 46 members score from -106.40 to 28.87. This stays a
+    // fixture, whose 46 members score from -106.40 to 32.93. This stays a
     // guard rather than becoming a throw.
     const supportSpan = Math.abs(maxScore - threshold) || 1;
     const damageSpan = Math.abs(threshold - minScore) || 1;

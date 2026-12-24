@@ -289,7 +289,8 @@ describe('extractDamage', () => {
             expect(without).toEqual([0, 1, 30]);
             for (const eid of without) {
                 expect(r.blocks.contribution!.by_entity[String(eid)].downs_contribution)
-                    .toEqual({ cc: 0, damage: 0, movement_impairing: 0, strips: 0 });
+                    // strips_duration_ms: added to contribution rows in axilog 1.24.0.
+                    .toEqual({ cc: 0, damage: 0, movement_impairing: 0, strips: 0, strips_duration_ms: 0 });
                 const actual = extractDamage(r, eid);
                 expect(actual.downContribution).toBe(0);
                 expect(actual.topSkills.every(s => s.downContribution === 0)).toBe(true);
