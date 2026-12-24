@@ -128,14 +128,16 @@ describe('classifySquadRoleMap / classifyRole (native)', () => {
             roles.get(native.entities.find(e => e.role === 'squad' && e.account === account)!.id)!;
 
         // Highest-scoring support in the squad.
-        expect(byAccount('Anon164.7068').supportScore).toBeCloseTo(28.873849818551918, 9);
+        // Was 28.87 before axilog 1.28.0 credited this Druid's spirit/pet cleanses (38 -> 74).
+        expect(byAccount('Anon164.7068').supportScore).toBeCloseTo(32.927183151885245, 9);
         expect(byAccount('Anon164.7068').confidenceScore).toBe(1);
         // Lowest-scoring damage dealer.
         expect(byAccount('Anon167.7179').supportScore).toBeCloseTo(-106.4013686402476, 9);
         expect(byAccount('Anon167.7179').confidenceScore).toBe(1);
         // The local player.
         expect(byAccount('Anon150.6550').supportScore).toBeCloseTo(6.530136360765569, 9);
-        expect(byAccount('Anon150.6550').confidenceScore).toBeCloseTo(0.23603068161292806, 9);
+        // Was 0.236 before axilog 1.28.0: support confidence divides by the top score's distance from the threshold, which grew.
+        expect(byAccount('Anon150.6550').confidenceScore).toBeCloseTo(0.20730079848849872, 9);
     });
 
     /**

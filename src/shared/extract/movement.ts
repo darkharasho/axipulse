@@ -236,10 +236,10 @@ function projectTrack(
  * entity cast nothing" while an absent field means "it never ran". Those are
  * not the same thing and are not collapsed: the app's fixed `PARSE_OPTS`
  * always passes `rotation: true`, so an absent `casts` is a broken document
- * and throws. Only entities with no rotation ROW at all (every enemy player
- * on this fixture -- the block covers squad and friendlies only) get
- * `undefined`, matching the EI producer, which left `skillCasts` undefined
- * for a player with no `rotation`.
+ * and throws. Only entities with no rotation ROW at all get `undefined`,
+ * matching the EI producer, which left `skillCasts` undefined for a player
+ * with no `rotation`. Since axilog 1.27.0 enemy players have rows too, so
+ * their casts reach the lane under the same two rules.
  */
 function buildSkillCasts(
     r: ReportV1,

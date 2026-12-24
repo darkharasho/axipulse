@@ -802,9 +802,14 @@ describe('extractMovement', () => {
             }
         }
         expect(unordered).toEqual([]);
-        // `blocks.rotation` covers squad + friendlies only.
-        expect(withCasts).toBe(47);
-        expect(m.members.filter(x => x.isEnemy).every(x => x.skillCasts === undefined)).toBe(true);
+        // axilog 1.27.0 added enemy-player rows to `blocks.rotation`: 47 squad +
+        // friendlies, plus all 46 enemies. This pre-rework log only has their
+        // instant casts and weapon swaps, which the lane's filter drops, so
+        // every enemy lane is empty.
+        expect(withCasts).toBe(93);
+        const enemies = m.members.filter(x => x.isEnemy);
+        expect(enemies.length).toBe(46);
+        expect(enemies.every(x => x.skillCasts !== undefined && x.skillCasts.length === 0)).toBe(true);
     });
 
     it('throws on out-of-order casts rather than silently sorting them', () => {
@@ -984,8 +989,10 @@ describe('extractMovement', () => {
             if (def.icon === eiDef.icon) iconAgrees++;
             else if (!def.icon && eiDef.icon) missingIcon.push(signed);
         }
-        expect(sharedIds).toBe(588);
-        expect(iconAgrees).toBe(572);
+        // 588/572 before axilog 1.27.0: enemy casts bring 10 more skills
+        // (all with matching icons) into `catalogs.skills`.
+        expect(sharedIds).toBe(598);
+        expect(iconAgrees).toBe(582);
         expect(missingIcon.length).toBe(16);
         // Never the other way round: axilog has no icon EI lacks.
         expect(sharedIds - iconAgrees - missingIcon.length).toBe(0);
