@@ -5,7 +5,7 @@
 // three times and pinned zero times: changing 8 to 4 in damage.ts,
 // defense.ts or support.ts left the whole suite green.
 import { describe, it, expect } from 'vitest';
-import { TOP_SKILL_COUNT, requireHits, requireSkill } from '../../../src/shared/extract/skills';
+import { TOP_SKILL_COUNT, requireHits, requireSkill, skillDisplayName } from '../../../src/shared/extract/skills';
 import { extractDamage } from '../../../src/shared/extract/damage';
 import { extractDefense } from '../../../src/shared/extract/defense';
 import { extractSupport } from '../../../src/shared/extract/support';
@@ -159,5 +159,19 @@ describe('the top-skill lists carry the fields nothing has ever asserted', () =>
         // silent zero over a measurement.
         expect(pairs.length).toBe(7);
         expect(pairs.every(([, , v]) => v > 0)).toBe(true);
+    });
+});
+
+describe('skillDisplayName', () => {
+    it('shows the label that tells same-name skills apart', () => {
+        const base = { name: 'Flame Blast', is_swap: false, can_crit: true };
+        expect(skillDisplayName(base)).toBe('Flame Blast');
+        expect(skillDisplayName({ ...base, variant_label: 'Sigil of Fire' })).toBe('Flame Blast (Sigil of Fire)');
+    });
+
+    it('is what requireSkill returns, leaving the catalog alone', () => {
+        const r = loadNativeFixture();
+        expect(requireSkill(r, '9284', 0).name).toBe('Flame Blast (Sigil of Fire)');
+        expect(r.catalogs.skills['9284'].name).toBe('Flame Blast');
     });
 });

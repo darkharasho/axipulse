@@ -4,6 +4,7 @@ import type { ReportV1 } from '../report';
 import { requireBlock } from '../report';
 import type { MovementData, SquadMemberMovement, SkillCast } from '../types';
 import { ALL_TRACKED_BUFF_IDS } from '../boonData';
+import { skillDisplayName } from './skills';
 
 /**
  * GW2EI squeezes every combat-replay map image to a 750px maximum
@@ -155,7 +156,7 @@ function buildSkillIcons(r: ReportV1): Record<number, { name: string; icon: stri
     const out: Record<number, { name: string; icon: string }> = {};
     for (const [key, def] of Object.entries(r.catalogs.skills)) {
         if (!def.icon || def.auto_attack) continue;
-        out[signedSkillId(Number(key))] = { name: def.name, icon: def.icon };
+        out[signedSkillId(Number(key))] = { name: skillDisplayName(def), icon: def.icon };
     }
     return out;
 }
