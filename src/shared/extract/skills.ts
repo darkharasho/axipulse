@@ -17,7 +17,18 @@ import type { SkillEntry } from '@axiapps/axilog/types';
 export const TOP_SKILL_COUNT = 8;
 
 /**
- * A skill's catalog entry, or a throw naming the skill and the entity.
+ * A skill's name as shown to the player.
+ *
+ * Several skills can share one name: a Sigil of Fire proc and the engineer's
+ * flamethrower skill are both "Flame Blast". axilog tells those apart with a
+ * `variant_label`, shown as "Flame Blast (Sigil of Fire)".
+ */
+export function skillDisplayName(def: SkillEntry): string {
+    return def.variant_label ? `${def.name} (${def.variant_label})` : def.name;
+}
+
+/**
+ * A skill's catalog entry with its display name, or a throw naming the skill and the entity.
  *
  * The `def?.name ?? \`Skill ${skillId}\`` this replaces put a placeholder in
  * the UI that is indistinguishable from a real skill name, so a catalog that
@@ -33,7 +44,7 @@ export function requireSkill(r: ReportV1, skillId: string, entityId: number): Sk
             `catalogs.skills has no entry for skill ${skillId} (entity ${entityId})`,
         );
     }
-    return def;
+    return { ...def, name: skillDisplayName(def) };
 }
 
 /**
