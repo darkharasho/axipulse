@@ -1,5 +1,12 @@
 # Release Notes
 
+Version v0.5.5 — December 29, 2026
+
+## Skill names
+
+- Skills that share a name now say which one they are. Sigil of Fire hits show as "Flame Blast (Sigil of Fire)" instead of the same "Flame Blast" as the engineer's flamethrower skill.
+- Warrior bursts show their adrenaline level, and elementalist skills that change with attunement show which one was used.
+
 Version v0.5.4 — December 24, 2026
 
 ## Fight stats
